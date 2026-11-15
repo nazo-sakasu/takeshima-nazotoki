@@ -179,6 +179,58 @@ a{color:inherit}
 .close p{font-family:var(--serif);font-size:clamp(15px,4.2vw,19px);line-height:2.15;
   letter-spacing:.04em;color:rgba(247,239,226,.88)}
 .close .accent{color:var(--gold)}
+
+/* ============ 次回予告（11/18 10:00 から表示） ============ */
+.next-sec{display:none;background:var(--void);padding:0 0 clamp(64px,12vw,92px)}
+.onsale .next-sec{display:block}
+.next-in{position:relative;border-top:1px solid rgba(255,192,0,.22);
+  padding-top:clamp(52px,10vw,76px);text-align:center}
+.next-in .label{margin-bottom:clamp(20px,4.5vw,26px)}
+.next-ttl{font-family:var(--serif);font-weight:800;
+  font-size:clamp(19px,5.2vw,27px);line-height:1.6;letter-spacing:.04em;
+  color:rgba(247,239,226,.92)}
+.next-sub{display:block;margin-top:9px;font-size:.92em;color:var(--gold)}
+.next-date{margin-top:clamp(16px,3.6vw,20px);font-family:var(--serif);font-weight:700;
+  font-size:clamp(13.5px,3.7vw,16px);line-height:1.9;letter-spacing:.05em;
+  color:rgba(247,239,226,.82)}
+.next-lede{margin-top:clamp(14px,3.2vw,18px);
+  font-size:clamp(12.5px,3.4vw,14px);line-height:2.05;color:rgba(247,239,226,.62)}
+.next-cta{display:inline-block;margin-top:clamp(24px,5.2vw,32px);
+  font-family:var(--serif);font-weight:800;
+  font-size:clamp(13.5px,3.7vw,15.5px);letter-spacing:.08em;
+  color:var(--gold);text-decoration:none;
+  padding:13px 30px;border:1px solid rgba(255,192,0,.5);
+  transition:background .22s,color .22s,border-color .22s}
+.next-cta:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.next-cta .arw{margin-left:.5em;font-family:var(--sans)}
+.next-note{margin-top:13px;font-size:11.5px;line-height:1.8;
+  letter-spacing:.02em;color:rgba(247,239,226,.46)}
+
+/* ---- 下に出る細い帯（スクロール中だけ。閉じられる） ---- */
+.nx-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:rgba(0,0,0,.94);border-top:1px solid rgba(255,192,0,.4);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.9,.3,1);
+  padding-bottom:env(safe-area-inset-bottom)}
+.onsale .nx-bar{display:block}
+.nx-bar.on{transform:translateY(0)}
+.nx-bar-in{display:flex;align-items:center;gap:10px;text-decoration:none;
+  width:min(760px,100%);margin:0 auto;padding:11px 46px 11px 16px}
+.nx-lb{flex:none;background:var(--gold);color:#000;font-family:var(--serif);font-weight:800;
+  font-size:10px;letter-spacing:.14em;padding:4px 8px}
+.nx-tx{flex:1;min-width:0;font-family:var(--serif);font-weight:800;
+  font-size:clamp(12.5px,3.4vw,14.5px);letter-spacing:.03em;
+  color:rgba(247,239,226,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-dt{margin-left:.6em;font-family:var(--sans);font-weight:500;font-size:10.5px;
+  letter-spacing:.06em;color:rgba(247,239,226,.5)}
+.nx-go{flex:none;font-family:var(--serif);font-weight:800;font-size:12px;
+  letter-spacing:.06em;color:var(--gold)}
+.nx-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border:0;background:none;cursor:pointer;
+  color:rgba(247,239,226,.45);font-size:17px;line-height:1}
+.nx-x:hover{color:rgba(247,239,226,.85)}
+@media (max-width:430px){ .nx-dt{display:none} }
+@media (prefers-reduced-motion:reduce){ .nx-bar{transition:none} }
 footer{background:var(--void);text-align:center;padding:0 0 54px}
 footer .ttl{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.06em;color:rgba(247,239,226,.7)}
 footer .cr{margin-top:15px;font-size:10.5px;line-height:2.3;color:rgba(247,239,226,.38)}
@@ -317,11 +369,22 @@ var EXT = {
   endLabel: "12/20",
   endFull : "12月20日"
 };
+/* 次回作「閉館後もやっぱり変」への導線（11/18 10:00 から表示） */
+var NEXT = {
+  url      : "https://nankahen-heikango.pages.dev",
+  saleAt   : "2026-11-18T10:00:00+09:00",   // ← ここから表示（日本時間）
+  earlyEnd : "2026-12-21T00:00:00+09:00",   // ← 早割の終了（12/20いっぱい）
+  noteEarly: "12月20日までは早割価格です",
+  noteLate : "お申し込みは各開催日の3日前まで"
+};
 (function(){
-  var q=new URLSearchParams(location.search), f=q.get("ext");
+  var q=new URLSearchParams(location.search), f=q.get("ext"), s=q.get("sale");
   window.__EXT_ON = f==="1" ? true : f==="0" ? false
                   : (Date.now() >= new Date(EXT.startAt).getTime());
   if(window.__EXT_ON) document.documentElement.classList.add("extended");
+  window.__SALE_ON = s==="1" ? true : s==="0" ? false
+                  : (Date.now() >= new Date(NEXT.saleAt).getTime());
+  if(window.__SALE_ON) document.documentElement.classList.add("onsale");
 })();
 </script>
 </head>
@@ -475,6 +538,33 @@ var EXT = {
   </div>
 </section>
 
+<!-- 次回予告 -->
+<section class="next-sec">
+  <div class="wrap">
+    <div class="next-in">
+      <span class="label">次回予告</span>
+      <p class="next-ttl">この水族館、なんか変。<span class="next-sub">─ 閉館後もやっぱり変 ─</span></p>
+      <p class="next-date">2027年 1月23日（土）・1月30日（土）</p>
+      <p class="next-lede">閉館後の竹島水族館を、貸し切って。<br>
+        誰もいない館内で、もう一度。</p>
+      <a class="next-cta" id="nextCta" href="https://nankahen-heikango.pages.dev"
+         target="_blank" rel="noopener">くわしく見る<span class="arw">→</span></a>
+      <p class="next-note" id="nextNote">12月20日までは早割価格です</p>
+    </div>
+  </div>
+</section>
+
+<!-- 下に出る細い帯 -->
+<div class="nx-bar" id="nxBar">
+  <a class="nx-bar-in" id="nxBarLink" href="https://nankahen-heikango.pages.dev"
+     target="_blank" rel="noopener">
+    <span class="nx-lb">次回予告</span>
+    <span class="nx-tx">閉館後もやっぱり変<span class="nx-dt">2027年1月</span></span>
+    <span class="nx-go">くわしく →</span>
+  </a>
+  <button class="nx-x" id="nxBarX" type="button" aria-label="次回予告の表示を閉じる">×</button>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="ttl">謎解き「この水族館、なんか変。」</p>
@@ -486,6 +576,62 @@ var EXT = {
     </p>
   </div>
 </footer>
+
+<script>
+/* ===== 次回予告：リンク・注記・下の細い帯 ===== */
+(function(){
+  if(!window.__SALE_ON) return;
+  var late = Date.now() >= new Date(NEXT.earlyEnd).getTime();
+  var note=document.getElementById("nextNote");
+  if(note) note.textContent = late ? NEXT.noteLate : NEXT.noteEarly;
+
+  function track(where){
+    if(window.gtag) gtag("event","next_event_click",{placement:where});
+  }
+  var cta=document.getElementById("nextCta");
+  if(cta){ cta.href=NEXT.url; cta.addEventListener("click",function(){track("bottom")}); }
+
+  var bar=document.getElementById("nxBar"),
+      link=document.getElementById("nxBarLink"),
+      x=document.getElementById("nxBarX"),
+      sec=document.querySelector(".next-sec");
+  if(!bar||!link||!sec) return;
+  link.href=NEXT.url;
+  link.addEventListener("click",function(){track("bar")});
+
+  var closed=false;
+  try{ closed = sessionStorage.getItem("nxBarClosed")==="1"; }catch(e){}
+  if(closed) return;
+
+  x.addEventListener("click",function(){
+    closed=true; bar.classList.remove("on");
+    try{ sessionStorage.setItem("nxBarClosed","1"); }catch(e){}
+    if(window.gtag) gtag("event","next_event_bar_close");
+  });
+
+  /* 一番下の次回予告が見えているあいだは、帯を引っこめる */
+  var secVisible=false;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ secVisible=es[0].isIntersecting; update(); },
+      {rootMargin:"0px 0px -10% 0px"}).observe(sec);
+  }
+  var shown=false;
+  function update(){
+    if(closed) return;
+    var past = window.scrollY > Math.max(260, innerHeight*0.75);
+    var want = past && !secVisible;
+    if(want===shown) return;
+    shown=want; bar.classList.toggle("on",want);
+    if(want && !bar.dataset.seen){
+      bar.dataset.seen="1";
+      if(window.gtag) gtag("event","next_event_bar_view");
+    }
+  }
+  addEventListener("scroll",update,{passive:true});
+  addEventListener("resize",update,{passive:true});
+  update();
+})();
+</script>
 
 <script>
 /* たまーーに、タケアシ君が斜めにひょこっと出てくる */
