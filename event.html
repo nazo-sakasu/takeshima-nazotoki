@@ -193,6 +193,15 @@ a{color:inherit}
   font-size:clamp(13px,3.5vw,14.5px);line-height:1.95;
   color:var(--ink);font-weight:800;letter-spacing:.01em}
 .soldout .sold-note{display:block}
+/* 完売御礼ページへ */
+.sold-link{display:inline-flex;align-items:center;gap:.5em;margin-top:14px;
+  padding:12px 24px;border:1.5px solid rgba(4,18,24,.62);
+  font-family:var(--serif);font-weight:800;
+  font-size:clamp(12.5px,3.3vw,14px);letter-spacing:.07em;
+  color:var(--ink);text-decoration:none;
+  transition:background .22s,color .22s,border-color .22s}
+.sold-link:hover{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.sold-link .arw{font-family:var(--sans);font-weight:700}
 .soldout .end-pop{animation:none}
 
 /* ============ 次回予告（11/18 10:00 から表示） ============ */
@@ -387,11 +396,25 @@ var EXT = {
 };
 
 /* ===== 販売状況 =====================================================
-   キットが売り切れたら、下の soldOut を false → true に変えるだけ。
-   ページ全体が「完売しました」の表示に切り替わります。
+   「完売しました」の表示に切り替える方法は2つ。どちらでも構いません。
+
+   ① その場ですぐ切り替える
+      soldOut を false → true にする。
+
+   ② 日時を決めて、自動で切り替える
+      soldOutAt に日時を書いておく。その時刻になると自動で変わります。
+      例）"2026-12-07T17:00:00+09:00"  … 12月7日の17時00分（日本時間）
+      書式は  "年-月-日T時:分:00+09:00"  です。使わないときは "" のまま。
+
+   ①と②の両方を書いた場合は、早いほうが効きます。
+   予定より早くなくなったら、soldOut を true にすれば即切り替わります。
+
    （テスト用  ?sold=1 … 完売表示／?sold=0 … 通常表示）
    =================================================================== */
-var STOCK = { soldOut : false };
+var STOCK = {
+  soldOut   : false,
+  soldOutAt : ""
+};
 /* 次回作「閉館後もやっぱり変」への導線（11/18 10:00 から表示） */
 var NEXT = {
   url      : "https://nankahen-heikango.pages.dev",
@@ -409,7 +432,10 @@ var NEXT = {
                   : (Date.now() >= new Date(NEXT.saleAt).getTime());
   if(window.__SALE_ON) document.documentElement.classList.add("onsale");
   var d=q.get("sold");
-  window.__SOLD_OUT = d==="1" ? true : d==="0" ? false : !!STOCK.soldOut;
+  var timed = STOCK.soldOutAt
+              && Date.now() >= new Date(STOCK.soldOutAt).getTime();
+  window.__SOLD_OUT = d==="1" ? true : d==="0" ? false
+                    : (!!STOCK.soldOut || !!timed);
   if(window.__SOLD_OUT) document.documentElement.classList.add("soldout");
 })();
 </script>
@@ -616,6 +642,14 @@ var NEXT = {
     + '12月20日を待たずに、キットがなくなりました。ありがとうございました。</span>');
   set("flowBuy","キットは完売しました。たくさんのご参加、ありがとうございました。");
   var hf=document.getElementById("heroFine"); if(hf) hf.style.display="none";
+  var sn=document.querySelector(".sold-note");
+  if(sn) sn.insertAdjacentHTML("beforeend",
+    '<br><a class="sold-link" href="thanks.html">'
+    + 'みなさんへ、ごあいさつ<span class="arw">→</span></a>');
+  var sl=document.querySelector(".sold-link");
+  if(sl) sl.addEventListener("click",function(){
+    if(window.gtag) gtag("event","thanks_click",{placement:"event_hero"});
+  });
   if(window.gtag) gtag("event","sold_out_view");
 })();
 </script>
