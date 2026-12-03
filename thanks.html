@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>完売御礼｜この水族館、なんか変。</title>
+<meta name="description" content="謎解き「この水族館、なんか変。」の謎解きキットは完売しました。たくさんのご参加、ありがとうございました。">
+
+<!-- ▼公開するまでは検索に出しません。お披露目するときは、この1行を消してください -->
+<meta name="robots" content="noindex, nofollow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="完売御礼｜この水族館、なんか変。">
+<meta property="og:description" content="おかげさまで、謎解きキットは完売しました。たくさんのご参加、ありがとうございました。">
+<meta property="og:image" content="kv-square.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --void:#000;
+  --deep:#060d11;
+  --paper:#f7efe2;
+  --gold:#ffc000;
+  --gold-deep:#e5ac00;
+  --blood:#d9412f;
+  --serif:"Shippori Mincho",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--void); color:var(--paper);
+  font-family:var(--sans); -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ===================== 舞台 ===================== */
+.theater{
+  position:relative; min-height:100svh; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+/* 舞台そのもの。縦に長い画面でも、横幅に合わせた高さで止める */
+.stage{
+  position:relative; width:100%;
+  height:min(100svh, max(420px, 122vw));
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  overflow:hidden;
+}
+
+/* 奥行きのある闇 */
+.stage::before{
+  content:""; position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(120% 70% at 50% 108%, #0d1c24 0%, #060d11 42%, #000 78%);
+}
+
+/* 左右の緞帳 */
+.curtain{
+  position:absolute; top:0; bottom:0; z-index:3; pointer-events:none;
+  width:clamp(24px,7.4vw,140px);
+  background:url("s-maku-side.webp") 0 0/100% auto repeat-y;
+  filter:brightness(.42) saturate(.9);
+}
+.curtain.l{left:0}
+.curtain.r{right:0; transform:scaleX(-1)}
+/* 舞台側へのなじみ（内側をすっと暗く落とす）*/
+.curtain::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,.05) 42%, rgba(0,0,0,.92) 100%);
+}
+
+/* 上の幕（紅白幕） */
+.valance{
+  position:absolute; left:0; right:0; top:0; z-index:3; pointer-events:none;
+  height:clamp(44px,9vw,86px);
+  background:url("s-maku.webp") 0 0/auto 100% repeat-x;
+  filter:brightness(.58) saturate(.84);
+}
+.valance::after{      /* 幕の下に落ちる影 */
+  content:""; position:absolute; left:0; right:0; top:100%;
+  height:clamp(10px,2.4vw,22px);
+  background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+/* 吊り照明 */
+.batten{
+  position:absolute; left:0; right:0; z-index:2; pointer-events:none;
+  top:clamp(44px,9vw,86px);
+  height:clamp(7px,1.4vw,12px);
+  background:linear-gradient(180deg,#241c17,#0c0807);
+  box-shadow:0 3px 9px rgba(0,0,0,.6);
+  opacity:0; transition:opacity 1.1s ease;
+}
+.lit .batten{opacity:1}
+/* 吊られたランプ */
+.lamps{
+  position:absolute; left:0; right:0; z-index:2; pointer-events:none;
+  top:calc(clamp(44px,9vw,86px) + clamp(5px,1vw,9px));
+  display:flex; justify-content:space-around; align-items:flex-start;
+  padding:0 clamp(40px,12vw,180px);
+  opacity:0; transition:opacity 1.2s ease .15s;
+}
+.lit .lamps{opacity:1}
+.lamp{position:relative; flex:none; width:clamp(34px,7.4vw,66px)}
+.lamp.mid{width:clamp(40px,8.6vw,78px)}
+.lamp img{
+  position:relative; z-index:2;
+  width:100%; height:auto; display:block;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.7));
+}
+/* レンズから降りる光 */
+.lamp .beam{
+  position:absolute; z-index:1; pointer-events:none;
+  left:50%; top:calc(100% - 10px);
+  width:clamp(180px,42vw,430px); height:88vh;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,
+    rgba(255,230,176,.20) 0%, rgba(255,218,154,.085) 42%,
+    rgba(255,210,145,.025) 76%, transparent 100%);
+  clip-path:polygon(43% 0, 57% 0, 100% 100%, 0% 100%);
+  filter:blur(20px); mix-blend-mode:screen;
+}
+/* 狭い画面では、看板に隠れる中央のランプを外して左右だけに */
+@media (max-width:560px){
+  .lamp.mid{display:none}
+  .lamps{justify-content:space-between; padding:0 20%}
+  /* 2灯になるぶん、光は太く・床までで広がりきるように。
+     さらに、左右の光が舞台中央（出演者）へ向かって斜めに降りる */
+  .lamp .beam{
+    width:34vw; height:50vh;
+    background:linear-gradient(180deg,
+      rgba(255,232,182,.22) 0%, rgba(255,220,158,.10) 38%,
+      rgba(255,212,148,.03) 72%, transparent 100%);
+    filter:blur(17px);
+  }
+  .lamp:first-child .beam{ clip-path:polygon(40% 0, 60% 0, 166% 100%, 56% 100%) }
+  .lamp:last-child  .beam{ clip-path:polygon(40% 0, 60% 0, 44% 100%, -66% 100%) }
+}
+
+/* 舞台の床 */
+.stagefloor{
+  position:absolute; left:0; right:0; z-index:1; pointer-events:none;
+  bottom:calc(clamp(32px,6.6vh,62px) - 3px);
+  height:clamp(96px,19vw,200px);
+  background:url("s-yuka.webp") 50% 100%/100% 100% no-repeat;
+  opacity:0; transition:opacity 1.5s ease .3s;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+          mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+}
+.lit .stagefloor{opacity:.92}
+
+/* 背景の幕（奥の壁）*/
+.backdrop{
+  position:absolute; z-index:1; pointer-events:none;
+  left:clamp(22px,8vw,112px); right:clamp(22px,8vw,112px);
+  top:clamp(44px,9vw,86px); bottom:calc(clamp(32px,6.6vh,62px) + clamp(48px,9vw,96px));
+  background:
+    radial-gradient(118% 84% at 50% 100%,
+      #11303c 0%, #0a1d26 42%, #040c11 82%);
+  box-shadow:inset 0 0 clamp(50px,11vw,110px) rgba(0,0,0,.85);
+}
+
+/* 舞台の前ぶち＋フットライト */
+.apron{
+  position:absolute; left:0; right:0; bottom:0; z-index:5; pointer-events:none;
+  height:clamp(32px,6.6vh,62px);
+  background:linear-gradient(180deg,#1b120c 0%,#0b0705 46%,#000 100%);
+  border-top:1px solid rgba(255,206,146,.30);
+}
+.apron::before{          /* 電球の列 */
+  content:""; position:absolute; left:0; right:0;
+  top:calc(-1 * clamp(11px,2.3vw,18px));
+  height:clamp(13px,2.7vw,21px);
+  background:url("s-bulb.webp") 50% 0/auto 100% repeat-x;
+}
+.apron::after{           /* 下からの明かり */
+  content:""; position:absolute; left:0; right:0; bottom:100%;
+  height:clamp(56px,13vw,116px);
+  background:linear-gradient(0deg, rgba(255,204,138,.20), rgba(255,204,138,0) 80%);
+}
+
+/* 上からの光 */
+.spot{
+  position:absolute; left:50%; top:-16%; z-index:1;
+  width:min(150vw,1180px); height:132%;
+  transform:translateX(-50%);
+  z-index:2;
+  background:conic-gradient(from 180deg at 50% 0%,
+    transparent 0deg 68deg,
+    rgba(255,224,160,.22) 76deg,
+    rgba(255,232,186,.36) 90deg,
+    rgba(255,224,160,.22) 104deg,
+    transparent 112deg 360deg);
+  filter:blur(13px);
+  opacity:0; transition:opacity 1.5s ease;
+}
+.lit .spot{opacity:.45}
+
+/* 床の光だまり */
+.floor{
+  position:absolute; left:50%; bottom:clamp(30px,7.4vh,68px); z-index:2;
+  width:min(112vw,880px); height:clamp(130px,29vw,250px);
+  transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 54%,
+    rgba(255,224,164,.42) 0%, rgba(255,212,142,.19) 44%, transparent 73%);
+  filter:blur(11px);
+  opacity:0; transition:opacity 1.5s ease .25s;
+}
+.lit .floor{opacity:1}
+
+/* 泡 */
+.bubbles{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden}
+.bb{
+  position:absolute; bottom:-8%; border-radius:50%;
+  border:1px solid rgba(190,225,240,.40);
+  background:radial-gradient(38% 34% at 32% 28%, rgba(255,255,255,.34), transparent 62%);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%  {transform:translate(0,0) scale(.88); opacity:0}
+  12% {opacity:.72}
+  88% {opacity:.52}
+  100%{transform:translate(var(--dx),-116vh) scale(1.06); opacity:0}
+}
+
+/* ===================== 出演者 ===================== */
+.stagewrap{
+  position:relative; z-index:4;
+  width:100%;
+  display:flex; justify-content:center;
+  padding:0 clamp(6px,2.4vw,24px) clamp(42px,8.4vw,86px);
+  perspective:2200px;
+  perspective-origin:50% 82%;
+}
+.cast{
+  position:relative;
+  display:flex; align-items:flex-end; justify-content:center;
+  gap:0;
+  transform-style:preserve-3d;
+  transform-origin:50% 100%;
+  /* 初期＝暗がりの奥。影だけが見えている */
+  transform:translateY(-14px) scale(calc(.9 * var(--fit,1)));
+  opacity:0;
+  transition:transform 2.6s cubic-bezier(.32,.04,.22,1),
+             opacity 1.7s ease,
+             filter 2.3s cubic-bezier(.62,0,.78,.38) .35s;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.72)) brightness(.12);
+}
+/* 明かりのなかへ、ゆっくり歩み出る */
+.cast.enter{
+  transform:translateY(0) scale(var(--fit,1));
+  opacity:1;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.72)) brightness(1);
+}
+
+/* 役者ひとり */
+.m{
+  position:relative;
+  flex:none;
+  transform-origin:50% 100%;
+  animation:bob 3.4s ease-in-out infinite;
+}
+.bowing .m{animation-play-state:paused}
+.m img{display:block; width:100%; height:auto}
+.m .bow,.m .banzai{position:absolute; left:0; top:0; opacity:0}
+.m .stand{opacity:1}
+.m img{transition:opacity .20s linear}
+.bowing   .m .stand{opacity:0}
+.bowing   .m .bow{opacity:1}
+.cheering .m .stand{opacity:0}
+.cheering .m .banzai{opacity:1}
+.m.flip img{transform:scaleX(-1)}          /* 同じ絵が並ばないよう左右反転 */
+
+.m.t{ width:clamp(132px,35vw,240px);            /* タケアシ君 */
+      margin:0 clamp(-26px,-5.6vw,-8px) }       /* 腕どうしが触れあうように少し重ねる */
+/* 3人になる画面では、そのぶん一人を大きく */
+@media (max-width:1023px){
+  .m.t{ width:clamp(150px,45vw,300px);
+        margin:0 clamp(-34px,-7.4vw,-12px) }
+}
+
+@keyframes bob{
+  0%,100%{ transform:translateY(0) }
+  50%    { transform:translateY(-4px) }
+}
+/* 画面が狭いときは、両端のふたりは舞台そで（5人だと小さくなりすぎるため） */
+@media (max-width:1023px){ .m.side{display:none} }
+
+.m:nth-child(1){animation-delay:-.1s}
+.m:nth-child(2){animation-delay:-1.1s}
+.m:nth-child(3){animation-delay:-.6s}
+.m:nth-child(4){animation-delay:-1.9s}
+.m:nth-child(5){animation-delay:-2.5s}
+
+
+/* 影 */
+.shadow{
+  position:absolute; left:50%; bottom:clamp(40px,8.8vh,80px); z-index:3;
+  width:min(95vw,720px); height:clamp(18px,4vw,34px);
+  transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.72), transparent 70%);
+  filter:blur(6px);
+  opacity:0; transition:opacity 1.2s ease .5s;
+}
+.lit .shadow{opacity:1}
+
+/* ===================== 垂れ幕 ===================== */
+.banner{
+  position:absolute; left:50%; top:0; z-index:6;
+  transform:translate(-50%,-132%);
+  transition:transform 1.25s cubic-bezier(.28,1.5,.44,1);
+  width:min(80vw,460px);
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.66));
+}
+.banner img{display:block; width:100%; height:auto}
+.drop .banner{ transform:translate(-50%,-4%) }
+
+/* ===================== 舞台のお礼 ===================== */
+.stage-msg{
+  position:absolute; left:50%; top:45%; z-index:4;
+  width:min(88vw,620px); text-align:center; pointer-events:none;
+  transform:translate(-50%,calc(-50% + 16px));
+  opacity:0;
+  transition:opacity 1.4s ease .45s, transform 1.4s cubic-bezier(.2,.8,.3,1) .45s;
+}
+.drop .stage-msg{ opacity:1; transform:translate(-50%,-50%) }
+/* 2行で1つの文章に見えるよう、大きさの差を詰める */
+.stage-msg .sm{
+  display:block; font-family:var(--serif); font-weight:700;
+  font-size:clamp(15px,4vw,24px); line-height:1.5;
+  letter-spacing:.15em; text-indent:.15em;
+  color:rgba(247,239,226,.66);
+}
+.stage-msg .lg{
+  display:block; margin-top:clamp(9px,2.2vw,14px);
+  font-family:var(--serif); font-weight:800;
+  font-size:clamp(19px,5.1vw,31px); line-height:1.5;
+  letter-spacing:.12em; text-indent:.12em;
+  color:rgba(247,239,226,.96);
+  text-shadow:0 0 38px rgba(255,214,150,.28), 0 2px 12px rgba(0,0,0,.7);
+}
+
+/* ===================== 紙吹雪 ===================== */
+.confetti{position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden}
+.cf{position:absolute; top:-13%; animation:fall linear forwards}
+.cf i{
+  display:block; width:100%; height:100%;
+  animation:spin linear infinite;
+}
+@keyframes fall{
+  0%  {transform:translateY(0) translateX(0); opacity:0}
+  7%  {opacity:1}
+  100%{transform:translateY(122vh) translateX(var(--dx)); opacity:.9}
+}
+@keyframes spin{
+  0%  {transform:rotate(0) scaleX(1)}
+  50% {transform:rotate(180deg) scaleX(.25)}
+  100%{transform:rotate(360deg) scaleX(1)}
+}
+
+/* ===================== 本文 ===================== */
+.after{
+  position:relative; z-index:4;
+  width:100%;
+  background:var(--void);
+  padding:clamp(56px,13vw,92px) clamp(20px,5vw,24px) clamp(46px,10vw,70px);
+  opacity:0; transform:translateY(16px);
+  transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.3,1);
+}
+.shown .after{opacity:1; transform:none}
+.inner{width:min(620px,100%); margin:0 auto; text-align:center}
+
+.chip{
+  display:inline-block; background:var(--gold); color:#000;
+  font-family:var(--serif); font-weight:800;
+  font-size:clamp(10.5px,2.8vw,12px); letter-spacing:.2em; text-indent:.2em;
+  padding:6px 13px;
+}
+.lead{
+  margin-top:clamp(22px,5vw,30px);
+  font-family:var(--serif); font-weight:800;
+  font-size:clamp(18px,5vw,26px); line-height:1.95; letter-spacing:.05em;
+}
+.body{
+  margin-top:clamp(20px,4.6vw,28px);
+  font-size:clamp(13px,3.5vw,14.5px); line-height:2.15;
+  color:rgba(247,239,226,.72);
+}
+.sig{
+  margin-top:clamp(30px,6.6vw,40px);
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(12px,3.2vw,13.5px); line-height:2.1; letter-spacing:.07em;
+  color:rgba(247,239,226,.6);
+}
+
+/* ===== 次回作 ===== */
+.next-wrap{
+  padding-top:clamp(50px,11vw,80px);
+  background:
+    radial-gradient(130% 70% at 50% 0%, rgba(255,192,0,.09) 0%, rgba(255,192,0,0) 62%),
+    var(--void);
+  border-top:1px solid rgba(255,192,0,.26);
+}
+.chip.gold{background:var(--gold); color:#000}
+.next-eyebrow{
+  margin-top:clamp(22px,5vw,30px);
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(12.5px,3.3vw,14px); letter-spacing:.2em; text-indent:.2em;
+  color:rgba(247,239,226,.6);
+}
+.next-title{
+  margin-top:clamp(8px,2vw,12px);
+  font-family:var(--serif); font-weight:800;
+  font-size:clamp(28px,8.4vw,52px); line-height:1.3; letter-spacing:.06em;
+  color:var(--gold);
+  text-shadow:0 0 34px rgba(255,192,0,.24);
+}
+@media (min-width:560px){ .sp-br{display:none} }
+.next-lede{
+  margin-top:clamp(20px,4.6vw,28px);
+  font-size:clamp(13px,3.5vw,15px); line-height:2.1;
+  color:rgba(247,239,226,.78);
+}
+.next-facts{
+  margin:clamp(28px,6vw,38px) auto 0; width:min(430px,100%);
+  text-align:left; border-top:1px solid rgba(247,239,226,.14);
+}
+.next-facts > div{
+  display:flex; gap:clamp(12px,3.4vw,20px);
+  padding:clamp(11px,2.6vw,14px) 2px;
+  border-bottom:1px solid rgba(247,239,226,.14);
+}
+.next-facts dt{
+  flex:none; width:clamp(66px,17vw,88px);
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(11.5px,3vw,12.5px); letter-spacing:.1em; line-height:1.95;
+  color:var(--gold);
+}
+.next-facts dd{
+  font-size:clamp(12.5px,3.3vw,14px); line-height:1.95;
+  color:rgba(247,239,226,.86);
+}
+.next-facts .sm{font-size:.86em; color:rgba(247,239,226,.5)}
+
+.cta{
+  display:inline-block;
+  font-family:var(--serif); font-weight:800;
+  font-size:clamp(13.5px,3.7vw,15.5px); letter-spacing:.08em;
+  color:var(--gold); text-decoration:none;
+  padding:13px 30px; border:1px solid rgba(255,192,0,.5);
+  transition:background .22s, color .22s, border-color .22s, transform .22s;
+}
+.cta:hover{background:var(--gold); color:#000; border-color:var(--gold)}
+.cta .arw{margin-left:.5em; font-family:var(--sans)}
+.cta.big{
+  margin-top:clamp(30px,6.6vw,42px);
+  background:var(--gold); color:#000; border-color:var(--gold);
+  font-size:clamp(15px,4.2vw,18px); letter-spacing:.1em;
+  padding:clamp(15px,3.6vw,19px) clamp(34px,8vw,56px);
+  box-shadow:0 10px 32px rgba(255,192,0,.2);
+}
+.cta.big:hover{transform:translateY(-2px); box-shadow:0 14px 38px rgba(255,192,0,.3)}
+.next-note{
+  margin-top:clamp(14px,3.2vw,18px);
+  font-size:11.5px; line-height:1.8; color:rgba(247,239,226,.44);
+}
+
+.back{
+  display:block; margin-top:clamp(42px,9vw,62px);
+  font-size:12px; letter-spacing:.06em;
+  color:rgba(247,239,226,.38); text-decoration:none;
+}
+.back:hover{color:rgba(247,239,226,.7)}
+
+/* もう一度見る */
+.replay{
+  position:absolute; right:clamp(12px,3.4vw,22px); bottom:clamp(12px,3.4vw,22px); z-index:7;
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(0,0,0,.5); color:rgba(247,239,226,.72);
+  border:1px solid rgba(247,239,226,.26);
+  font-family:var(--sans); font-size:11.5px; letter-spacing:.06em;
+  padding:9px 14px; cursor:pointer;
+  opacity:0; pointer-events:none; transition:opacity .6s ease;
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+}
+.shown .replay{opacity:1; pointer-events:auto}
+.replay:hover{color:var(--paper); border-color:rgba(247,239,226,.55)}
+
+/* 動きを控える設定の端末では、最初から完成形を見せる */
+@media (prefers-reduced-motion:reduce){
+  .cast,.banner,.after{transition:none !important}
+  .m{animation:none !important}
+  .cf{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="theater" id="theater">
+ <div class="stage">
+  <div class="spot"></div>
+  <div class="floor"></div>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="curtain l"></div>
+  <div class="curtain r"></div>
+  <div class="valance"></div>
+  <div class="backdrop"></div>
+  <div class="stagefloor"></div>
+  <div class="batten"></div>
+  <div class="lamps">
+    <div class="lamp"><img src="s-lamp.webp" alt="" decoding="async"><span class="beam"></span></div>
+    <div class="lamp mid"><img src="s-lamp.webp" alt="" decoding="async"><span class="beam"></span></div>
+    <div class="lamp"><img src="s-lamp.webp" alt="" decoding="async"><span class="beam"></span></div>
+  </div>
+  <div class="apron"></div>
+  <div class="shadow"></div>
+
+  <div class="banner" id="banner">
+    <img src="s-kanban.webp" alt="完売御礼" decoding="async">
+  </div>
+
+  <p class="stage-msg">
+    <span class="sm">たくさんのご参加</span>
+    <span class="lg">ありがとうございました</span>
+  </p>
+
+  <div class="confetti" id="confetti"></div>
+
+  <div class="stagewrap">
+    <div class="cast" id="cast">
+      <div class="m t side"><img class="stand" src="t-stand.webp" alt="" decoding="async"><img class="bow" src="t-bow.webp" alt="" decoding="async"><img class="banzai" src="t-banzai.webp" alt="" decoding="async"></div>
+      <div class="m t flip"><img class="stand" src="t-stand.webp" alt="" decoding="async"><img class="bow" src="t-bow.webp" alt="" decoding="async"><img class="banzai" src="t-banzai.webp" alt="" decoding="async"></div>
+      <div class="m t"><img class="stand" src="t-stand.webp" alt="" decoding="async"><img class="bow" src="t-bow.webp" alt="" decoding="async"><img class="banzai" src="t-banzai.webp" alt="" decoding="async"></div>
+      <div class="m t flip"><img class="stand" src="t-stand.webp" alt="" decoding="async"><img class="bow" src="t-bow.webp" alt="" decoding="async"><img class="banzai" src="t-banzai.webp" alt="" decoding="async"></div>
+      <div class="m t side"><img class="stand" src="t-stand.webp" alt="" decoding="async"><img class="bow" src="t-bow.webp" alt="" decoding="async"><img class="banzai" src="t-banzai.webp" alt="" decoding="async"></div>
+    </div>
+  </div>
+ </div>
+
+  <button class="replay" id="replay" type="button">↻ もう一度見る</button>
+</div>
+
+<section class="after">
+  <div class="inner">
+    <span class="chip">完売御礼</span>
+    <p class="lead">おかげさまで、<br>謎解きキットは完売しました。</p>
+    <p class="body">
+      2026年9月11日から、およそ3か月。<br>
+      たくさんの方に館内を歩いていただき、<br>
+      この水族館の「なんか変」を<br>
+      見つけ出していただきました。<br><br>
+      12月20日までの予定でしたが、<br>
+      思いのほか早く、キットがなくなりました。<br>
+      最後までお付き合いいただき、<br>
+      ありがとうございました。
+    </p>
+    <p class="sig">
+      謎解き「この水族館、なんか変。」<br>
+      竹島水族館 × WeeekEnd!
+    </p>
+  </div>
+</section>
+
+<!-- 次回作 -->
+<section class="after next-wrap">
+  <div class="inner">
+    <span class="chip gold">次回予告</span>
+    <p class="next-eyebrow">この水族館、なんか変。</p>
+    <p class="next-title">閉館後も<br class="sp-br">やっぱり変</p>
+    <p class="next-lede">
+      誰もいなくなった夜の水族館を、まるごと貸し切って。<br>
+      あの「なんか変」の続きを、もう一度。
+    </p>
+    <dl class="next-facts">
+      <div><dt>開催日</dt><dd>2027年1月23日（土）<br>2027年1月30日（土）</dd></div>
+      <div><dt>会場</dt><dd>竹島水族館（閉館後の貸切）</dd></div>
+      <div><dt>受付</dt><dd>チケット発売中<br><span class="sm">各開催日の3日前まで</span></dd></div>
+    </dl>
+    <a class="cta big" id="nextCta" href="https://nankahen-heikango.pages.dev"
+       target="_blank" rel="noopener">くわしく見る<span class="arw">→</span></a>
+    <p class="next-note">※ 今回の謎解きとは、まったく別の内容です。</p>
+
+    <a class="back" href="event.html">イベントのページへ</a>
+  </div>
+</section>
+
+<script>
+/* GA4 */
+(function(){var ID="G-MVNJE2YFSL";var s=document.createElement("script");s.async=true;
+ s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ gtag("js",new Date());gtag("config",ID,{page_title:"なぞとき｜完売御礼",page_path:"/nazotoki/thanks"});})();
+</script>
+
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var theater = document.documentElement;   /* 状態クラスは <html> に付ける */
+  var cast    = document.getElementById("cast");
+  var replay  = document.getElementById("replay");
+
+  /* ---- 泡 ---- */
+  (function(){
+    var box=document.getElementById("bubbles"), n = innerWidth<600 ? 13 : 20, h="";
+    for(var i=0;i<n;i++){
+      var sz=3+Math.random()*8;
+      h+='<span class="bb" style="left:'+(Math.random()*100).toFixed(1)+'%;'
+       + 'width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;'
+       + 'animation-duration:'+(11+Math.random()*13).toFixed(1)+'s;'
+       + 'animation-delay:-'+(Math.random()*20).toFixed(1)+'s;'
+       + '--dx:'+((Math.random()-.5)*60).toFixed(0)+'px"></span>';
+    }
+    box.innerHTML=h;
+  })();
+
+  /* ---- つないだ手 ----
+     タケアシ君の手は足もとから47%、タカアシガニの脚先は21%の高さ（画像を実測）。
+     高さが違うので、少したるませた曲線で結ぶ。 */
+  /* ---- 紙吹雪 ---- */
+  function confetti(){
+    if(reduce) return;
+    var box=document.getElementById("confetti");
+    var cols=["#ffc000","#f7efe2","#e9a789","#d9412f","#8fd3e8"];
+    var n = innerWidth<600 ? 34 : 56, s="";
+    for(var i=0;i<n;i++){
+      var w=5+Math.random()*7, hh=w*(.5+Math.random()*1.1);
+      s+='<span class="cf" style="left:'+(Math.random()*100).toFixed(1)+'%;'
+       + 'width:'+w.toFixed(1)+'px;height:'+hh.toFixed(1)+'px;'
+       + 'animation-duration:'+(3.1+Math.random()*2.6).toFixed(1)+'s;'
+       + 'animation-delay:'+(Math.random()*1.5).toFixed(2)+'s;'
+       + '--dx:'+((Math.random()-.5)*150).toFixed(0)+'px">'
+       + '<i style="background:'+cols[i%cols.length]+';'
+       + 'animation-duration:'+(.5+Math.random()*.7).toFixed(2)+'s"></i></span>';
+    }
+    box.innerHTML=s;
+    setTimeout(function(){ box.innerHTML=""; }, 7000);
+  }
+
+  /* 緞帳のあいだに収まる倍率 */
+  var FIT = 1;
+  function fitCast(){
+    var cur = document.querySelector(".curtain.l").offsetWidth;
+    var avail = innerWidth - cur*2 - 14;
+    var natural = cast.offsetWidth;
+    FIT = natural>0 ? Math.max(.45, Math.min(1, avail/natural)) : 1;
+    cast.style.setProperty("--fit", FIT.toFixed(3));
+  }
+
+  /* turn … 体の向き（＋で右、−で左）
+     mode … "stand" 立ち姿／"bow" おじぎ／"banzai" 万歳 */
+  function pose(turn, mode, ms, ease){
+    var dip = mode==="bow" ? 9 : mode==="banzai" ? -7 : 0;
+    var slide = turn * 1.1;       /* 向いたほうへ、すこし寄る */
+    cast.style.transition = "transform "+(ms/1000)+"s "+(ease||"cubic-bezier(.33,.9,.35,1)");
+    cast.style.transform  =
+      "translate("+slide.toFixed(1)+"px,"+dip+"px) scale("+FIT.toFixed(3)+") rotateY("+turn+"deg)";
+    cast.classList.toggle("bowing",   mode==="bow");
+    cast.classList.toggle("cheering", mode==="banzai");
+  }
+
+  var timers=[];
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; }
+
+  function run(){
+    clear();
+    fitCast();
+    theater.classList.remove("lit","drop","shown");
+    cast.classList.remove("enter","bowing","cheering");
+    cast.style.transition="none";
+    cast.style.filter="drop-shadow(0 18px 26px rgba(0,0,0,.72)) brightness(.12)";
+    cast.style.transform="translateY(-14px) scale("+(FIT*.9).toFixed(3)+")";
+    document.getElementById("confetti").innerHTML="";
+    void cast.offsetWidth;
+
+    if(reduce){                       /* 動きを控える設定 */
+      theater.classList.add("lit","drop","shown");
+      cast.classList.add("enter");
+      cast.style.filter="drop-shadow(0 18px 26px rgba(0,0,0,.72)) brightness(1)";
+      cast.style.transform="scale("+FIT.toFixed(3)+")";
+      return;
+    }
+
+    /* 明かりがつく */
+    at(260,  function(){ theater.classList.add("lit"); });
+
+    /* 暗がりから、ゆっくり前へ歩み出る */
+    at(620,  function(){
+      cast.style.transition="transform 2.6s cubic-bezier(.32,.04,.22,1),"
+                           +" opacity 1.7s ease,"
+                           +" filter 2.3s cubic-bezier(.62,0,.78,.38) .35s";
+      cast.style.transform="translateY(0) scale("+FIT.toFixed(3)+")";
+      cast.style.filter="drop-shadow(0 18px 26px rgba(0,0,0,.72)) brightness(1)";
+      cast.classList.add("enter");
+    });
+
+    /* 正面に一礼 */
+    at(3550, function(){ pose(0, "bow",   420, "cubic-bezier(.45,.05,.3,1)"); });
+    at(4550, function(){ pose(0, "stand", 520); });
+
+    /* 右を向いて一礼 */
+    at(5350, function(){ pose(16, "stand", 620); });
+    at(6050, function(){ pose(16, "bow",   420, "cubic-bezier(.45,.05,.3,1)"); });
+    at(7000, function(){ pose(16, "stand", 520); });
+
+    /* 左を向いて一礼 */
+    at(7650, function(){ pose(-16, "stand", 760); });
+    at(8500, function(){ pose(-16, "bow",   420, "cubic-bezier(.45,.05,.3,1)"); });
+    at(9450, function(){ pose(-16, "stand", 520); });
+
+    /* 正面に戻って、もう一度深く */
+    at(10100,  function(){ pose(0, "stand", 620); });
+    at(10800, function(){ pose(0, "bow",   480, "cubic-bezier(.45,.05,.3,1)"); });
+
+    /* 万歳。紙吹雪もここで */
+    at(12050, function(){ pose(0, "banzai", 320, "cubic-bezier(.3,1.5,.5,1)"); confetti(); });
+    at(12400, function(){ theater.classList.add("drop"); });
+    at(14150, function(){ pose(0, "stand", 640); });
+
+    /* 本文 */
+    at(14550, function(){
+      theater.classList.add("shown");
+      if(window.gtag) gtag("event","thanks_curtaincall_end");
+    });
+  }
+
+  addEventListener("resize", fitCast, {passive:true});
+
+  replay.addEventListener("click", function(){
+    if(window.gtag) gtag("event","thanks_replay");
+    run();
+  });
+
+  var cta=document.getElementById("nextCta");
+  if(cta) cta.addEventListener("click", function(){
+    if(window.gtag) gtag("event","next_event_click",{placement:"thanks"});
+  });
+
+  /* 画像がそろってから始める */
+  var imgs=[].slice.call(cast.querySelectorAll("img")), left=imgs.length;
+  function go(){ if(--left<=0) run(); }
+  imgs.forEach(function(im){
+    if(im.complete) go();
+    else { im.addEventListener("load",go); im.addEventListener("error",go); }
+  });
+  setTimeout(function(){ if(left>0){ left=0; run(); } }, 2600);  /* 保険 */
+})();
+</script>
+</body>
+</html>
+
+</body></html>
